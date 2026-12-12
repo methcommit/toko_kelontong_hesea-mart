@@ -1,0 +1,340 @@
+/* ==========================================================================
+   HESEA MART - DESIGN TOKENS & GLOBAL STYLES
+   Identitas Visual: Hijau Tua (#14532d), Hijau Muda (#dcfce7), Putih (#ffffff)
+   ========================================================================== */
+
+:root {
+  --green-950: #052e16;
+  --green-900: #14532d;
+  --green-800: #166534;
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-500: #22c55e;
+  --green-100: #dcfce7;
+  --green-50: #f0fdf4;
+
+  --white: #ffffff;
+  --bg-page: #f6faf7;
+  --bg-subtle: #eef5f0;
+
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --text-light: #64748b;
+
+  --border-color: #d9e6dd;
+  --border-strong: #b7d1bf;
+
+  --amber-100: #fef3c7;
+  --amber-800: #92400e;
+  --red-100: #fee2e2;
+  --red-700: #b91c1c;
+  --blue-100: #e0f2fe;
+  --blue-800: #075985;
+  --indigo-100: #e0e7ff;
+  --indigo-800: #3730a3;
+
+  --shadow-sm: 0 1px 3px rgba(20, 83, 45, 0.06);
+  --shadow-md: 0 6px 18px rgba(20, 83, 45, 0.08);
+  --shadow-lg: 0 14px 32px rgba(20, 83, 45, 0.14);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.55;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   BUTTONS & BADGES
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: center;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary {
+  background-color: var(--green-800);
+  color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--green-900);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary {
+  background-color: var(--green-100);
+  color: var(--green-900);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #cdeed7;
+}
+
+.btn-outline {
+  background-color: var(--white);
+  color: var(--green-800);
+  border-color: var(--green-800);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--green-50);
+}
+
+.btn-danger {
+  background-color: var(--red-100);
+  color: var(--red-700);
+  border-color: #fecaca;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #fecaca;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.84rem;
+}
+
+.btn-lg {
+  padding: 13px 24px;
+  font-size: 1rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-success {
+  background-color: var(--green-100);
+  color: var(--green-900);
+}
+
+.badge-warning {
+  background-color: var(--amber-100);
+  color: var(--amber-800);
+}
+
+.badge-danger {
+  background-color: var(--red-100);
+  color: var(--red-700);
+}
+
+.badge-info {
+  background-color: var(--blue-100);
+  color: var(--blue-800);
+}
+
+.badge-indigo {
+  background-color: var(--indigo-100);
+  color: var(--indigo-800);
+}
+
+/* ==========================================================================
+   FORMS & INPUTS
+   ========================================================================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.form-control {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  color: var(--text-main);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* ==========================================================================
+   MODAL & TOAST NOTIFICATION
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(5, 46, 22, 0.55);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.modal-backdrop.active {
+  display: flex;
+}
+
+.modal-box {
+  background-color: var(--white);
+  border-radius: var(--radius-md);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  animation: modalPop 0.2s ease;
+}
+
+.modal-box.modal-lg {
+  max-width: 720px;
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--green-50);
+}
+
+.modal-header h3 {
+  font-size: 1.1rem;
+  color: var(--green-900);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.modal-close:hover {
+  background-color: var(--green-100);
+  color: var(--green-900);
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+/* Alert Box */
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  border: 1px solid transparent;
+}
+
+.alert-info {
+  background-color: var(--green-50);
+  border-color: var(--border-strong);
+  color: var(--green-900);
+}
+
+.alert-warning {
+  background-color: var(--amber-100);
+  border-color: #fcd34d;
+  color: var(--amber-800);
+}
+
+.alert-danger {
+  background-color: var(--red-100);
+  border-color: #fca5a5;
+  color: var(--red-700);
+}
+
+@media (max-width: 640px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
